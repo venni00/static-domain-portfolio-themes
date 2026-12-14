@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="<%= view.language %>" data-appearance="<%= view.appearance %>" data-palette="<%= view.palette %>">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title><%= view.title %></title>
+<meta name="description" content="<%= view.description %>">
+<link rel="canonical" href="<%= view.canonical %>">
+<meta property="og:title" content="<%= view.title %>">
+<meta property="og:description" content="<%= view.description %>">
+<meta property="og:url" content="<%= view.canonical %>">
+<% if (view.favicon) { %><link rel="icon" href="<%= view.favicon %>"><% } %>
+<link rel="stylesheet" href="./assets/common.css">
+<link rel="stylesheet" href="./assets/theme/style.css">
+<% if (view.appearanceToggle) { %><script src="./assets/appearance.js" defer></script><% } %>
+<% if (view.contact.protected && !view.preview) { %><script src="./assets/contact.js" defer></script><% } %>
+<% if (view.isPortfolio) { %><script src="./assets/filters.js" defer></script><% } %>
+</head>

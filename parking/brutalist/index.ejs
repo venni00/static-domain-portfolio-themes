@@ -1,0 +1,2 @@
+<%- include('_shared/head.ejs') %>
+<body class="parking brutalist"><div class="shell"><header><% if (view.showPortfolioLink) { %><a href="<%= view.portfolioHref %>">← All domains</a><% } %></header><main><%- include('_shared/parking-details.ejs') %></main><p class="tags"><%= view.tags.join(' / ') %></p></div><%- include('_shared/footer.ejs') %>

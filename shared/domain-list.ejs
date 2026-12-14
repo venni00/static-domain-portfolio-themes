@@ -1,0 +1,8 @@
+<ul class="domain-list" data-domain-list>
+<% for (const d of view.domains) { %>
+<li data-entry data-tld="<%= d.tld %>" data-tags="<%= JSON.stringify(d.tags) %>" data-search-text="<%= d.searchText %>">
+  <a class="domain-name" href="<%= d.href %>"><%= d.name %></a>
+  <small><%= d.tags.join(' · ') %><% if (d.status !== 'available') { %> · <%= d.status %><% } %></small>
+</li>
+<% } %>
+</ul><p data-empty hidden>No matching domains.</p>

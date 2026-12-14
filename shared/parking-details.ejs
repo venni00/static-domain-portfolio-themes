@@ -1,0 +1,7 @@
+<% if (view.logo) { %><img class="logo" src="<%= view.logo %>" alt="<%= view.name %> logo"><% } %>
+<p class="eyebrow"><%= view.statusText %></p>
+<h1><%= view.name %></h1>
+<% if (view.tagline) { %><h2><%= view.tagline %></h2><% } %>
+<% if (view.description) { %><p class="description"><%= view.description %></p><% } %>
+<%- include('price.ejs') %>
+<%- include('contact.ejs') %>

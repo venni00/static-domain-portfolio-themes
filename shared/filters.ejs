@@ -1,0 +1,15 @@
+<section class="filter-area" data-filters>
+  <div class="filter-heading"><span data-count role="status"><%= view.domains.length %> domains</span></div>
+  <% if (view.filters.search || view.filters.tlds || view.filters.tags) { %>
+  <details data-panel <% if (!view.filters.collapsed) { %>open<% } %>>
+    <summary>Filters <span data-active></span></summary>
+    <div class="filter-fields">
+      <% if (view.filters.search) { %><label>Search <input type="search" data-search placeholder="Domain or tag"></label><% } %>
+      <% if (view.filters.tlds) { %><fieldset><legend>Extensions</legend><button type="button" data-tld-filter="all" aria-pressed="true">All (<%= view.domains.length %>)</button>
+        <% for (const t of view.tlds) { %><button type="button" data-tld-filter="<%= t.name %>" aria-pressed="false">.<%= t.name %> (<%= t.count %>)</button><% } %></fieldset><% } %>
+      <% if (view.filters.tags) { %><fieldset><legend>Tags</legend><% for (const tag of view.tags) { %><button type="button" data-tag-filter="<%= tag %>" aria-pressed="false"><%= tag %></button><% } %></fieldset><% } %>
+      <button type="button" data-reset>Reset</button> <button type="button" data-done>Done</button>
+    </div>
+  </details><% } %>
+  <p data-selected hidden></p>
+</section>

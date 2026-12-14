@@ -1,0 +1,15 @@
+<% if (view.contact.enabled) { %>
+<section class="contact" aria-label="Contact">
+  <% if (view.contact.protected) { %>
+    <% if (view.preview) { %><p class="note">Contact protected by Turnstile (local preview only).</p><% } else { %>
+    <div data-contact data-site-key="<%= view.contact.siteKey %>" data-label="<%= view.contact.label %>" data-copy="<%= view.contact.copyButton %>" data-mailto="<%= view.contact.mailto %>">
+      <button type="button" data-reveal><%= view.contact.label %></button>
+      <div data-challenge></div><p data-contact-status role="status" aria-live="polite"></p>
+      <div data-address hidden><a data-email></a> <button type="button" data-copy-email hidden>Copy</button><p data-expiry class="note"></p></div>
+      <noscript>JavaScript is required to reveal the contact email.</noscript>
+    </div><% } %>
+  <% } else { %>
+    <a href="<%= view.contact.href %>"><%= view.contact.email %></a>
+  <% } %>
+</section>
+<% } %>

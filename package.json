@@ -1,0 +1,17 @@
+{
+  "name": "static-domain-portfolio-themes",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": "./index.js",
+  "files": [
+    "index.js",
+    "portfolio",
+    "parking",
+    "shared",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  }
+}

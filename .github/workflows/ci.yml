@@ -1,0 +1,34 @@
+name: Theme CI and previews
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test
+      - name: Checkout pinned core
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/static-domain-portfolio-core
+          ref: ${{ vars.SDP_CORE_REF || 'v1.0.0' }}
+          path: .ci-core
+          persist-credentials: false
+      - run: npm ci --prefix .ci-core
+      - name: Render every theme
+        run: node .ci-core/src/cli.mjs gallery --project .ci-core/fixtures --themes "$GITHUB_WORKSPACE" --build-only
+      - uses: actions/upload-artifact@v4
+        with:
+          name: theme-gallery
+          path: .ci-core/fixtures/.gallery/
+          include-hidden-files: true
+          retention-days: 7
