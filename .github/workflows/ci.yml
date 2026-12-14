@@ -16,6 +16,18 @@ jobs:
         with:
           node-version: 24
       - run: npm test
+      - name: Wait for pinned core release
+        env:
+          CORE_REF: ${{ vars.SDP_CORE_REF || 'v1.0.0' }}
+          CORE_REPO: ${{ github.repository_owner }}/static-domain-portfolio-core
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 60); do
+            if git ls-remote --exit-code "https://github.com/$CORE_REPO.git" "refs/tags/$CORE_REF" "refs/heads/$CORE_REF" >/dev/null; then exit 0; fi
+            sleep 10
+          done
+          echo "Core ref $CORE_REF is not published; check core release workflow." >&2
+          exit 1
       - name: Checkout pinned core
         uses: actions/checkout@v4
         with:
